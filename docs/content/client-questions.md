@@ -40,5 +40,4 @@
 ## F. カタログの照合で出たもの(2026-12-04 追加)
 
 20. **Enatel EcoCharge(三相)の適合規格**が、現行サイト(CE、RoHS、RED、RCM)とカタログ(IEC EN 62477-1、UL1564、CSA C22.2)で異なる。どちらを載せるか。
-21. **Enatel EcoCharge の単相(ECO971、E971-21 / -22 / -23 / -26)**はカタログがあるが、サイトには三相だけを載せている。単相も載せるか。
-22. 受領済みのカタログ(Xnergy BE、BSLBATT GSE 向け、EcoCharge 三相・単相)は、**資料請求でそのまま配ってよいか**。Xnergy PH は「CONFIDENTIAL」の透かしがあるため保留中(11 番)。
+21. 受領済みのカタログ(Xnergy BE、BSLBATT GSE 向け、EcoCharge)は、**資料請求でそのまま配ってよいか**。Xnergy PH は「CONFIDENTIAL」の透かしがあるため保留中(11 番)。
