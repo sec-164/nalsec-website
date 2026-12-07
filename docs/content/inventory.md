@@ -290,22 +290,54 @@ Markdown コンテンツとして持つエンティティの案。URL 構成・�
 
 - 図説デザイン-01〜17.png / .ai、サムネイルデザイン.ai
 
-### 7.1 カタログの受領状況(2026-12-04 時点)
+### 7.1 カタログの受領状況(2026-12-07 時点)
 
-掲載する製品の種類は、リニューアル側の現状の製品ページ(11 ページ)を正とする(2026-12-04、ユーザーの指示)。受領状況はページ単位で数える。カタログがあるのは 11 ページ中 4 ページ。サイトからはどのカタログも配信していない。
+2026-12-07、クライアントから最新のカタログ一式(10 ファイル + 一覧表)を受領し、`references/catalogs/` に受領時のフォルダ構成・ファイル名のまま置いた(元: `~/Downloads/70 ミネラル/`)。全ページを目視し、「CONFIDENTIAL」などの機密表記が無いことを確認した。サイトからはどのカタログも配信していない。
 
-| 製品ページ                                     | カタログ                                     | 受領 | このリポジトリ(公開) | 注意点                                                    |
-| ---------------------------------------------- | -------------------------------------------- | ---- | -------------------- | --------------------------------------------------------- |
-| `/products/xnergy-ph/` Xnergy PH               | references/20250823_Xnergy_PH_J.pdf          | 済   | なし(手元のみ)       | 寸法図に「CONFIDENTIAL」の透かし。公開可否を確認中(§6 14) |
-| `/products/xnergy-be/` Xnergy BE               | references/20250823_Xnergy_BE_J.pdf          | 済   | あり                 | p1 の電話番号が誤記(§6 17)                                |
-| `/products/pbm-onboard-charger/` PBM 車載      | なし                                         | 未   | -                    | 公式サイトの情報だけで作成                                |
-| `/products/pbm-stationary-charger/` PBM 定置式 | なし                                         | 未   | -                    | 同上                                                      |
-| `/products/enatel-ecocharge/` Enatel EcoCharge | references/2024_828_EcoCharge_Ws.pdf         | 済   | あり                 | 適合規格が現行サイトと食い違う(§6 27)                     |
-| `/products/bslbatt-lfp-gse/` GSE 向け          | references/リチウムイオン電池\_nalsec-1M.pdf | 済   | あり                 | 写真に第三者ブランド(TLD・TOYOTA など)が写る(§6 15)       |
-| `/products/bslbatt-lfp-forklift/`              | なし                                         | 未   | -                    | 公式サイトの情報だけで作成                                |
-| `/products/bslbatt-lfp-golf-cart/`             | なし                                         | 未   | -                    | 同上                                                      |
-| `/products/vitzrocell-er/` VITZROCELL ER       | なし                                         | 未   | -                    | 現行サイトの概要と公式サイトで作成。型番表なし            |
-| `/products/vitzrocell-cr/` VITZROCELL CR       | なし                                         | 未   | -                    | 公式サイトの情報だけで作成                                |
-| `/products/electrovaya-lithium-ion/`           | なし                                         | 未   | -                    | 同上                                                      |
+製品ページ単位の状況(掲載する種類は、12-04 時点ではリニューアル側の現状の 11 ページを正としていた。12-07 のクライアントのコメントで変更の指示が出ている。§7.2):
 
-掲載ページに対応しない受領資料: references/EcoCharge_Single_J.pdf(EcoCharge 単相 ECO971)。単相は掲載対象外なので、参考保管のみ。
+| 製品ページ                           | 最新のカタログ(references/catalogs/)        | クライアントのコメント(12-07)                                | 注意点                                                                                            |
+| ------------------------------------ | ------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `/products/xnergy-ph/`               | Xnergy/XNERGY BE SERIES\_総合.pdf(p2 が PH) | 概略仕様(サイズ等の情報なし)へ差し替え。将来削除の可能性あり | 旧カタログ(寸法図に CONFIDENTIAL)は使わない。新カタログは送受信機の表・寸法図なし                 |
+| `/products/xnergy-be/`               | Xnergy/XNERGY BE SERIES\_総合.pdf(p1 が BE) | (PH と同じ資料。コメントは「Xnergy は」)                     | 旧カタログの電話番号の誤記は新カタログで解消                                                      |
+| `/products/pbm-onboard-charger/`     | PBM/PBM車載充電器カタログ.pdf               | 資料アップ。将来他社製品へ置き換える予定                     | HF1000 / HF1400 の表                                                                              |
+| `/products/pbm-stationary-charger/`  | なし                                        | 取り扱いがないので不要                                       | ページの削除が必要                                                                                |
+| `/products/enatel-ecocharge/`        | Enatel/2024 828 EcoCharge Ws.pdf            | なし                                                         | 既存の references/2024_828_EcoCharge_Ws.pdf と同一。適合規格の食い違い(§6 27)は未解決             |
+| `/products/bslbatt-lfp-gse/`         | BSL/BSL4 総合カタログ.pdf                   | 総合資料へ変更                                               | 電話番号が 03-5341-4977(他は 4799)。用途はフォークリフト 3 種と GSE。24〜80V の型番表(約 80 型番) |
+| `/products/bslbatt-lfp-forklift/`    | 同上(総合カタログに含まれる)                | (記入なし)                                                   | 同上                                                                                              |
+| `/products/bslbatt-lfp-golf-cart/`   | なし                                        | (記入なし)                                                   | 総合カタログにゴルフカートの記載は無い                                                            |
+| `/products/vitzrocell-er/`           | VITZROCELL/VITZROCELL-ERs.pdf               | 資料アップ                                                   | 6 型番(SB-AA02 〜 SB-D02+F)の表                                                                   |
+| `/products/vitzrocell-cr/`           | VITZROCELL/VITZROCELL-CRs.pdf               | (記入なし。資料はあり)                                       | 3 型番(CR2 / CR123A / CR17450)の表                                                                |
+| `/products/electrovaya-lithium-ion/` | Electrovaya 日本語/Electovay 総合-2.pdf     | 資料アップ                                                   | 概要のみ(数値の表なし)。UPS・ESS / フォークリフト / AGV・AMR 向け                                 |
+| (ページなし)VITZROCELL LFP           | VITZROCELL LFP/リチウムイオン電池 総合.pdf  | 資料アップ(一覧表にクライアントが行を追加)                   | 実体はリチウムイオン二次電池 VHC-1520 / 1530 / 1550、VLB-1550(§6 24 の答え)                       |
+
+掲載ページに対応しない受領資料:
+
+- references/catalogs/Enatel/EcoCharge Single SP.pdf(EcoCharge 単相。既存の references/EcoCharge_Single_J.pdf と同一。掲載対象外)
+- references/catalogs/ESS/ESS.txt(0 バイトの空ファイル。フォルダだけ用意されている)
+- references/catalogs/カタログの状況.xlsx(こちらが送った受領状況の一覧に、クライアントがコメントを書き込んだもの。内容は §7.2)
+
+旧資料(references/ 直下)の扱い: Xnergy PH / BE の旧カタログと BSLBATT GSE 向けカタログは、新しい総合版に置き換わった。製品ページの仕様表は旧資料から書き起こしたものなので、§7.2 の対応が済むまで参照用に残す。
+
+### 7.2 クライアントのコメント(2026-12-07 受領、カタログの状況.xlsx)
+
+1. Xnergy: 概略仕様(サイズ等の情報なし)へ差し替え。将来的に削除する可能性あり。
+2. PBM 車載充電器: 資料をアップした。将来、他社製品へ置き換える予定。
+3. PBM 定置式充電器: 取り扱いがないので不要。
+4. BSLBATT: 総合資料へ変更(GSE 向けの行に記入。フォークリフト向け・ゴルフカート向けの行は記入なし)。
+5. VITZROCELL ER / LFP、Electrovaya: 資料をアップした。
+6. 近いうちに加える製品(2〜4 か月): 新たな電池、新たな充電器(名称の記入なし)。
+
+サイトへの反映は未着手(2026-12-07 時点)。反映するときの論点:
+
+- BSLBATT の 3 ページ(GSE / フォークリフト / ゴルフカート)を総合カタログに合わせてどう組み直すか。ゴルフカートは総合カタログに無い。
+- VITZROCELL LFP(リチウムイオン二次電池)のページを新設するか。
+- Xnergy の PH / BE は、仕様表を総合カタログの概略仕様(各 4〜5 項目)に置き換える。
+
+受領カタログで気付いた誤記(クライアントに伝える候補):
+
+- BSL4 総合カタログ: 電話番号 03-5341-4977(他の資料は 03-5341-4799)、冒頭「SBL社」、「クリーエネルギー」、B-LFP80-690MH の容量 519Ah(型番と蓄積エネルギー 57.408kWh からは 690Ah)。
+- Electrovaya: 見出し「セラミックセパレター」、「フォ-クリフト」、「急速充電およ急速放電」。ファイル名「Electovay」。
+- VITZROCELL CR: グラフの題「温度特性 (CR17540)」(型番は CR17450)。
+- VITZROCELL ER: 「放電特製」(特性)。
+- PBM 車載: 端子「AV入力」(AC 入力か)。
