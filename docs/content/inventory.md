@@ -115,7 +115,7 @@ EcoCharge ページの確認事項:
 - 型番: frontmatter の `models` は現行サイトの仕様画像にある筐体 E03 / E04 / E06(いずれも三相入力)。カタログ(§7、2026-12-04 読了)では三相が「ECO970」の筐体 E03 / E04 / E06、単相が「ECO971」の E971-21 / -22 / -23 / -26(単相 AC200V、電池 12〜48V、1.5〜6.4kVA の 4 種)。製品リストの ECO9703 / ECO9701 はこの三相 / 単相に当たると読めるが、表記の対応はクライアントに未確認。単相は現行サイトにもリニューアル側のページにも載せていない(掲載する種類は現状のページを正とするため、載せない。2026-12-04)。
 - 効率: 現行サイトのリード文 97% と本文 97.6% の食い違いは、本文の 97.6% に統一した。
 - 「ニュージーランド製モジュール」は現行サイトの DC Power System ページの記述で、EcoCharge ページには無いため載せていない。
-- 仕様の表は現行サイトの「製品仕様」画像の書き起こし。三相カタログ(references/2024_828_EcoCharge_Ws.pdf)と照合済み(2026-12-04): 筐体・入力電圧・サイズ・重量・モジュール数・最大出力電流・インターフェース・オプションは一致。**適合規格だけ食い違う**(現行サイト: CE、RoHS、RED、RCM / カタログ: IEC EN 62477-1、UL1564、CSA C22.2)。ページは現行サイトの記載のまま。どちらが正しいかは §6 27 で確認。
+- 仕様の表は現行サイトの「製品仕様」画像の書き起こし。三相カタログ(references/catalogs/Enatel/2024 828 EcoCharge Ws.pdf)と照合済み(2026-12-04): 筐体・入力電圧・サイズ・重量・モジュール数・最大出力電流・インターフェース・オプションは一致。**適合規格だけ食い違う**(現行サイト: CE、RoHS、RED、RCM / カタログ: IEC EN 62477-1、UL1564、CSA C22.2)。ページは現行サイトの記載のまま。どちらが正しいかは §6 27 で確認。
 - カタログにあってページに無い情報: 対応電池(リチウム・鉛・NiCd、DC24〜96V)、モジュールの冗長性、Web ブラウザでの設定、バッテリー監視モジュール(BMM)、3.5 インチ画面とキーパッド、SB350 出力コネクタ。
 
 | 一般名称         | 品名/型番                                            | 用途                                                                | 製品数  | 現行サイトにある情報                                                                                                                                               | 手元資料                          |
@@ -273,8 +273,8 @@ Markdown コンテンツとして持つエンティティの案。URL 構成・�
 - references/20250823_Xnergy_BE_J.pdf: Xnergy BE シリーズのカタログ(2 ページ)。仕様・応用例・送受信機の表・寸法図。
 - references/20250823_Xnergy_PH_J.pdf: Xnergy PH シリーズのカタログ(2 ページ)。仕様・メリット・送受信ユニットの表・寸法図(「CONFIDENTIAL」透かし付き)。
 - references/リチウムイオン電池_nalsec-1M.pdf: BSLBATT の GSE 向け LFP バッテリーのカタログ(2 ページ)。B-LFP48 / B-LFP80 の 9 型番の表。Electrovaya の資料ではない。
-- references/2024_828_EcoCharge_Ws.pdf: Enatel EcoCharge(三相、ECO970)のカタログ(2 ページ)。筐体 E03 / E04 / E06 の表、特長、バッテリー監視モジュール。元ファイル名「2024 828 EcoCharge Ws.pdf」。2026-12-04 追加。
-- references/EcoCharge_Single_J.pdf: Enatel EcoCharge(単相、ECO971)のカタログ(2 ページ)。E971-21 / -22 / -23 / -26 の表、適合規格、外形図。元ファイル名「EcoCharge Single J.pdf」。2026-12-04 追加。
+- references/catalogs/Enatel/2024 828 EcoCharge Ws.pdf: Enatel EcoCharge(三相、ECO970)のカタログ(2 ページ)。筐体 E03 / E04 / E06 の表、特長、バッテリー監視モジュール。2026-12-04 追加、12-07 に受領フォルダの配置へ移動。
+- references/catalogs/Enatel/EcoCharge Single SP.pdf: Enatel EcoCharge(単相、ECO971)のカタログ(2 ページ)。E971-21 / -22 / -23 / -26 の表、適合規格、外形図。2026-12-04 に「EcoCharge Single J.pdf」として追加、12-07 に受領フォルダの配置へ移動。
 - references/research/{bsl-battery,electrovaya,pbm,vitzrocell,enatel,xnergy}.md: メーカー公式サイトの調査メモ(2026-11-08)。判定は references/research/README.md。Enatel は EcoCharge 以外が掲載保留のため参考保管。
 
 製品カタログではないもの(references/ に入れていない)
@@ -302,7 +302,7 @@ Markdown コンテンツとして持つエンティティの案。URL 構成・�
 | `/products/xnergy-be/`               | Xnergy/XNERGY BE SERIES\_総合.pdf(p1 が BE) | (PH と同じ資料。コメントは「Xnergy は」)                     | 旧カタログの電話番号の誤記は新カタログで解消                                                      |
 | `/products/pbm-onboard-charger/`     | PBM/PBM車載充電器カタログ.pdf               | 資料アップ。将来他社製品へ置き換える予定                     | HF1000 / HF1400 の表                                                                              |
 | `/products/pbm-stationary-charger/`  | なし                                        | 取り扱いがないので不要                                       | ページの削除が必要                                                                                |
-| `/products/enatel-ecocharge/`        | Enatel/2024 828 EcoCharge Ws.pdf            | なし                                                         | 既存の references/2024_828_EcoCharge_Ws.pdf と同一。適合規格の食い違い(§6 27)は未解決             |
+| `/products/enatel-ecocharge/`        | Enatel/2024 828 EcoCharge Ws.pdf            | なし                                                         | 12-04 に取り込んだものと同一。適合規格の食い違い(§6 27)は未解決                                   |
 | `/products/bslbatt-lfp-gse/`         | BSL/BSL4 総合カタログ.pdf                   | 総合資料へ変更                                               | 電話番号が 03-5341-4977(他は 4799)。用途はフォークリフト 3 種と GSE。24〜80V の型番表(約 80 型番) |
 | `/products/bslbatt-lfp-forklift/`    | 同上(総合カタログに含まれる)                | (記入なし)                                                   | 同上                                                                                              |
 | `/products/bslbatt-lfp-golf-cart/`   | なし                                        | (記入なし)                                                   | 総合カタログにゴルフカートの記載は無い                                                            |
@@ -313,7 +313,7 @@ Markdown コンテンツとして持つエンティティの案。URL 構成・�
 
 掲載ページに対応しない受領資料:
 
-- references/catalogs/Enatel/EcoCharge Single SP.pdf(EcoCharge 単相。既存の references/EcoCharge_Single_J.pdf と同一。掲載対象外)
+- references/catalogs/Enatel/EcoCharge Single SP.pdf(EcoCharge 単相。12-04 に取り込んだ「EcoCharge Single J.pdf」と同一。掲載対象外)
 - references/catalogs/ESS/ESS.txt(0 バイトの空ファイル。フォルダだけ用意されている)
 - references/catalogs/カタログの状況.xlsx(こちらが送った受領状況の一覧に、クライアントがコメントを書き込んだもの。内容は §7.2)
 

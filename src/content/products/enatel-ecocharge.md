@@ -14,7 +14,7 @@ summary: |-
   充電モジュールを組み合わせるモジュラー型。
   モジュール 1 台で 100A、最大 6 台で 600A。
   充電効率は 97.6%。Wi-Fi や Bluetooth でのリモート診断に対応しています。
-catalog: 2024_828_EcoCharge_Ws.pdf
+catalog: catalogs/Enatel/2024 828 EcoCharge Ws.pdf
 highlights:
   - フォークリフト・AGV 用の充電器
   - モジュール式で最大 600A
