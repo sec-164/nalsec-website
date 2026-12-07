@@ -22,7 +22,7 @@ const seriesBackgrounds: Record<string, Background> = {
   "pbm-chargers": { src: switchboard },
   enatel: { src: forkliftWarehouse },
   "bslbatt-lfp": { src: essContainer, bright: true },
-  "vitzrocell-primary": { src: batteries },
+  vitzrocell: { src: batteries },
   electrovaya: { src: forkliftWarehouse },
 };
 

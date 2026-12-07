@@ -379,7 +379,9 @@
   .content tbody tr:last-child td {
     border-bottom: 0;
   }
-  .content td:first-child {
+  /* 1 列目(項目名・型番)と、型番や数値だけのセル(wrap-tables.ts が token を付ける)は折り返さない */
+  .content td:first-child,
+  .content td.token {
     white-space: nowrap;
   }
   .content tbody tr:nth-child(even) td {

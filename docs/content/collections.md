@@ -20,7 +20,7 @@
 | `applications`  | string[]                  | 用途タグ。製品リストの「市場」に合わせる                                                                                                                            |
 | `summary`       | string                    | 製品ページに載せる紹介文。1 行 1 文、改行は `<br>` で表示                                                                                                           |
 | `highlights`    | string[](省略可)          | トップページのシリーズ画面に載せる 2〜3 行。同じシリーズの兄弟製品との違いだけを、体言止め・1 行 22 字程度で書く。`summary` と `## 特長` にない事実や数値は入れない |
-| `catalog`       | string(省略可)            | `references/` 内のカタログのファイル名                                                                                                                              |
+| `catalog`       | string(省略可)            | カタログの `references/` からの相対パス                                                                                                                             |
 | `order`         | number                    | 一覧での並び順                                                                                                                                                      |
 
 ## series(`src/content/series/*.md`)
@@ -50,7 +50,7 @@
 - 仕様はカタログの表を、項目名・値・単位・注記・型番の列・並び順までそのまま写す。丸めない、要約しない、行を落とさない。表が複数あるときは、カタログの表題を `###` の見出しにして 1 表ずつ書く。型番が複数ある表は、型番ごとに列を分けた 1 つの Markdown 表にする。
 - 公開しない内容(備考、出典、確認事項、「要確認」の印、編集上のメモ)は書かない。未解決の確認事項は `docs/content/inventory.md` に置く。
 - 根拠のない訴求(「最大 70% のコスト削減」など)は載せない。
-- BE カタログ 1 ページ目の電話番号の誤記は、どこにも書かない。電話番号は `src/data/site.ts` の値を使う。
+- BE の旧カタログ 1 ページ目と BSL 総合カタログの電話番号の誤記は、どこにも書かない。電話番号は `src/data/site.ts` の値を使う。
 
 ## 製品の追加方法
 
@@ -59,7 +59,7 @@
 3. 本文を書き換える。
 4. `pnpm exec astro sync` と `pnpm check` を通す。
 
-Enatel は EcoCharge 以外が掲載保留、資料が無い製品(PBM、Electrovaya、Vitzrocell CR / LFP、BSL フォークリフト・ゴルフカート、IT コンサルテーション)は、資料がそろうまで作らない。
+Enatel は EcoCharge 以外が掲載保留。IT コンサルテーションは内容がそろうまで作らない。製品ページは 2026-12-07 受領のカタログ(`references/catalogs/`)で 9 ページに組み直した(一覧は `docs/content/url-structure.md`)。
 
 ## サイト共通情報
 

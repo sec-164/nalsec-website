@@ -1,12 +1,11 @@
 ---
-title: PBM 産業用充電器
+title: PBM 車載充電器
 short: PBM
 manufacturer: PBM(Sunlight Group)
 category: charger
 categoryLabel: 充電器
-lead: 鉛蓄電池とリチウムイオン電池に対応する、産業用バッテリー充電器。
+lead: 車両に搭載して使う、鉛蓄電池・リチウムイオン電池両対応の充電器。
 products:
   - pbm-onboard-charger
-  - pbm-stationary-charger
 order: 2
 ---

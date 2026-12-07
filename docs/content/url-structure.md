@@ -23,23 +23,28 @@
 
 ## 製品・サービスの個別ページ
 
-いま作れるもの(資料あり。`docs/content/inventory.md` の充実度 ◎○):
+掲載中のもの(2026-12-07 に最新カタログで組み直し。`docs/content/inventory.md` §7.1):
 
-| URL                              | 対象                                         |
-| -------------------------------- | -------------------------------------------- |
-| `/products/xnergy-ph/`           | Xnergy ワイヤレス充電器 PH                   |
-| `/products/xnergy-be/`           | Xnergy ワイヤレス充電器 BE                   |
-| `/products/bslbatt-lfp-gse/`     | BSLBATT LFP バッテリー(GSE 向け)             |
-| `/products/vitzrocell-er/`       | VITZROCELL ER 電池                           |
-| `/products/enatel-ecocharge/`    | Enatel EcoCharge 充電器(2026-11-25 保留解除) |
-| `/services/medical-institution/` | 医療機関向けコンサルティング(現行 URL 維持)  |
+| URL                                  | 対象                                         |
+| ------------------------------------ | -------------------------------------------- |
+| `/products/xnergy-ph/`               | Xnergy ワイヤレス充電器 PH                   |
+| `/products/xnergy-be/`               | Xnergy ワイヤレス充電器 BE                   |
+| `/products/pbm-onboard-charger/`     | PBM 車載充電器                               |
+| `/products/enatel-ecocharge/`        | Enatel EcoCharge 充電器(2026-11-25 保留解除) |
+| `/products/bslbatt-lfp/`             | BSLBATT LFP バッテリー                       |
+| `/products/vitzrocell-er/`           | VITZROCELL ER 電池                           |
+| `/products/vitzrocell-cr/`           | VITZROCELL CR 電池                           |
+| `/products/vitzrocell-lithium-ion/`  | VITZROCELL リチウムイオン電池                |
+| `/products/electrovaya-lithium-ion/` | Electrovaya リチウムイオン電池               |
+| `/services/medical-institution/`     | 医療機関向けコンサルティング(現行 URL 維持)  |
 
-資料が揃い次第、同じ規則で追加するもの:
+2026-12-07 に削除・統合したもの(プレビューでしか公開していないため、リダイレクトは作らない):
 
-- `/products/vitzrocell-cr/`、`/products/vitzrocell-lfp/`(実在要確認)
-- `/products/bslbatt-lfp-forklift/`、`/products/bslbatt-lfp-golf-cart/`
-- `/products/electrovaya-lithium-ion/`
-- `/products/pbm-onboard-charger/`、`/products/pbm-stationary-charger/`
+- `/products/pbm-stationary-charger/`(取り扱いなし)
+- `/products/bslbatt-lfp-gse/`、`/products/bslbatt-lfp-forklift/`、`/products/bslbatt-lfp-golf-cart/`(`/products/bslbatt-lfp/` に統合)
+
+内容が決まり次第、同じ規則で追加するもの:
+
 - `/services/it-consulting/`(内容確定後)
 - Enatel の EcoCharge 以外(掲載保留): 解除後に同じ規則で追加(DC Power System、屋外キャビネットなど)
 
