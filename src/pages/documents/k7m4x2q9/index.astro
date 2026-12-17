@@ -1,0 +1,71 @@
+---
+// 資料請求の自動返信メールだけで案内するページ。サイト内からはリンクせず、検索にも出さない(noindex)。
+// リポジトリが公開なので URL は秘密にはならない。知られても困らない資料だけを置く。
+// URL を変えるときは、HyperForm の自動返信の文面も合わせて変えること(docs/content/request-form.md)。
+import { stat } from "node:fs/promises";
+import { join } from "node:path";
+import Base from "../../../layouts/Base.astro";
+import PageBand from "../../../components/PageBand.astro";
+import { heroBackground } from "../../../data/backgrounds";
+import { getDocuments } from "../../../data/documents";
+import { site } from "../../../data/site";
+
+const documents = await Promise.all(
+  (await getDocuments()).map(async (d) => {
+    const { size } = await stat(join(process.cwd(), "references", d.source));
+    return { ...d, size: `${(size / 1024 / 1024).toFixed(1)}MB` };
+  }),
+);
+---
+
+<Base title={`資料ダウンロード | ${site.name}`}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <PageBand
+    bg={heroBackground}
+    label="資料請求"
+    title="資料ダウンロード"
+    summary={
+      "資料をご請求いただき、ありがとうございます。\nご覧になりたい資料を選んでください。"
+    }
+  />
+  <section class="surface-light py-14 md:py-20">
+    <div class="container-x">
+      <div class="mx-auto max-w-column">
+        <ul class="divide-y divide-rule rounded-panel border border-rule">
+          {documents.map((d) => (
+            <li>
+              <a
+                href={`/documents/k7m4x2q9/${d.name}.pdf`}
+                target="_blank"
+                rel="noopener"
+                class="group flex items-center justify-between gap-4 px-4 py-5 transition-colors hover:bg-tint motion-reduce:transition-none sm:px-6"
+              >
+                <span class="min-w-0">
+                  {d.products.map((p) => (
+                    <span class="block leading-snug font-bold">
+                      {p.data.title}
+                    </span>
+                  ))}
+                  <span class="mt-1 block text-label text-ink-faint">
+                    {d.products[0].data.categoryLabel}
+                  </span>
+                </span>
+                <span class="shrink-0 text-label whitespace-nowrap text-ink-muted underline underline-offset-4 group-hover:text-ink">
+                  PDF {d.size}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-8 leading-loose text-ink-muted">
+          ご不明な点は、お電話({site.phone})でお問い合わせください。
+        </p>
+        <p class="mt-14 border-t border-rule pt-8 text-label">
+          <a href="/" class="back-link">
+            ← トップへ戻る
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

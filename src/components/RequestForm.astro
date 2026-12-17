@@ -2,9 +2,12 @@
 // 製品ページ下部の資料請求フォーム(products/[slug].astro が本文の下に置く)。
 // 1 枚のカードの中で「資料を選ぶ → ご連絡先 → 内容の確認」を 1 画面ずつ見せ、そのとき必要な項目にだけ集中させる。
 // 現在地はカードの右に小さな縦のインジケーターで示す(トップページの SectionNav と同じ形: lg 以上は横線 + ラベル、lg 未満は点)。
-// いまは表示確認用のダミー: 送信先はなく、外部へは何も送らない。製品の選択肢は products コレクションから order 順に導く。
-// JS が無効なときは全項目が縦に並んだ 1 枚のフォームとして見える(画面の切り替えは script が data-enhanced を付けてから)。
+// 送信は HyperForm の API モード(fetch)。HyperForm 側で許可したドメイン(本番とプレビュー)からしか届かず、
+// ローカル(localhost)からの送信は必ず失敗表示になる。項目名や管理画面の設定は docs/content/request-form.md。
+// 製品の選択肢は products コレクションから order 順に導く。
+// 送信には JS が要る。JS が無効なときは全項目が縦に並んで見えるが、送信ボタンの代わりに電話での案内を出す。
 import { getCollection } from "astro:content";
+import { site } from "../data/site";
 
 interface Props {
   /** いま開いている製品の id(products コレクションのエントリ id) */
@@ -62,6 +65,7 @@ type Field = {
   type: "text" | "email" | "tel";
   autocomplete: string;
   inputmode?: "email" | "tel";
+  maxlength: number;
   placeholder?: string;
 };
 const mainFields: Field[] = [
@@ -72,6 +76,7 @@ const mainFields: Field[] = [
     required: true,
     type: "text",
     autocomplete: "name",
+    maxlength: 100,
   },
   {
     id: "request-email",
@@ -80,6 +85,7 @@ const mainFields: Field[] = [
     required: true,
     type: "email",
     autocomplete: "email",
+    maxlength: 254,
     inputmode: "email",
     placeholder: "name@example.co.jp",
   },
@@ -92,6 +98,7 @@ const subFields: Field[] = [
     required: false,
     type: "text",
     autocomplete: "organization",
+    maxlength: 100,
   },
   {
     id: "request-tel",
@@ -100,6 +107,7 @@ const subFields: Field[] = [
     required: false,
     type: "tel",
     autocomplete: "tel",
+    maxlength: 40,
     inputmode: "tel",
     placeholder: "03-1234-5678",
   },
@@ -131,6 +139,7 @@ const fixLink =
 
       <div
         data-request-card
+        data-phone={site.phone}
         class="request-card relative mt-8 scroll-mt-20 rounded-panel border border-rule bg-paper shadow-card"
       >
         {/* 現在地のインジケーター(JS 有効時のみ)。前の画面へは自由に戻れ、先へは「次へ」と同じ検証を通ったときだけ進む */}
@@ -152,7 +161,11 @@ const fixLink =
           </ul>
         </nav>
         <div data-viewport class="px-5 pt-7 pb-8 sm:px-10 sm:pt-9 sm:pb-10">
-          <form data-form method="post">
+          <form
+            data-form
+            method="post"
+            data-endpoint={`https://hyperform.jp/api/async/${site.requestFormId}/complete`}
+          >
             {/* 資料を選ぶ */}
             <section data-step="0" aria-labelledby="request-h0">
               <h3 id="request-h0" tabindex="-1" class={stepHeading}>
@@ -395,6 +408,7 @@ const fixLink =
                             inputmode={f.inputmode}
                             placeholder={f.placeholder}
                             required={f.required}
+                            maxlength={f.maxlength}
                             aria-describedby={`${f.id}-error${f.name === "email" ? ` ${f.id}-suggest` : ""}`}
                             autocapitalize={
                               f.type === "email" ? "off" : undefined
@@ -553,17 +567,42 @@ const fixLink =
                 ご入力いただいた情報は、資料の送付とお問い合わせへの対応のために利用します。
               </p>
 
-              <div class="mt-8 flex items-center justify-between gap-3 border-t border-rule pt-6">
-                <button
-                  type="button"
-                  data-back
-                  data-js-only
-                  class={secondaryBtn}
-                >
+              {/* bot 対策の隠し項目。名前に __hpc__ を含む欄に入力があると、HyperForm がスパムとして扱い、メールを送らない */}
+              <div class="sr-only" aria-hidden="true">
+                <label>
+                  この欄は空のままにしてください
+                  <input
+                    type="text"
+                    name="website__hpc__"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+
+              <p
+                data-submit-error
+                role="alert"
+                tabindex="-1"
+                class="mt-6 rounded-panel border border-danger px-4 py-4 leading-relaxed text-danger empty:hidden focus:outline-none sm:px-6"
+              />
+              <noscript>
+                <p class="mt-6 leading-relaxed">
+                  送信には JavaScript が必要です。お電話({site.phone}
+                  )でもご請求いただけます。
+                </p>
+              </noscript>
+
+              <div
+                data-js-only
+                class="mt-8 flex items-center justify-between gap-3 border-t border-rule pt-6"
+              >
+                <button type="button" data-back class={secondaryBtn}>
                   戻る
                 </button>
                 <button
                   type="submit"
+                  disabled
                   data-submit
                   class={`${primaryBtn} ml-auto max-sm:flex-1 sm:min-w-52`}
                 >
@@ -616,7 +655,12 @@ const fixLink =
               </p>
               <p class="mt-3 leading-loose break-all text-ink-muted">
                 <span data-done-email class="font-bold text-ink"></span>{" "}
-                宛に、資料のダウンロード用 URL をお送りしました。
+                宛に、資料のダウンロード用 URL をお送りします。
+              </p>
+              <p class="mt-3 text-label leading-relaxed text-ink-muted">
+                数分たっても届かない場合は、迷惑メールフォルダをご確認のうえ、お電話(
+                <span class="whitespace-nowrap">{site.phone}</span>
+                )でお問い合わせください。
               </p>
               <div class="mx-auto mt-7 max-w-narrow rounded-panel border border-rule bg-tint px-5 py-4 text-left">
                 <p class="group-label">ご請求いただいた資料</p>
@@ -771,12 +815,14 @@ const fixLink =
     const nextButtons = [
       ...root.querySelectorAll<HTMLButtonElement>("[data-next]"),
     ];
+    const submitError = root.querySelector<HTMLElement>("[data-submit-error]")!;
     let current = 0;
     let busy = false;
 
     // ---- 初期化(ここから先は JS 有効時の 1 画面ずつの表示) ----
     root.dataset.enhanced = "";
     form.noValidate = true;
+    submit.disabled = false;
     steps.forEach((s, i) => show(s, i === 0));
     if (expand) others.hidden = true;
     updateIndicator();
@@ -849,6 +895,7 @@ const fixLink =
       busy = true;
       const dir = to > current ? 1 : -1;
       const from = steps[current];
+      submitError.textContent = "";
       if (to === 2) fillSummary();
       await swap(from, steps[to], dir, () => {
         current = to;
@@ -1106,19 +1153,65 @@ const fixLink =
       }
     }
 
-    // ---- 送信(ダミー) ----
+    // ---- 送信 ----
+    // 成功なら ""、失敗なら画面に出す文を返す。HyperForm が受け付けたことまでしか分からず、メールが届いたかは分からない。
+    async function send(): Promise<string> {
+      const value = (n: FieldName) => fieldEls[n].input.value.trim();
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: value("name"),
+            email: value("email"),
+            company: value("company"),
+            tel: value("tel"),
+            // 配列で送るとメールの文面に {{ products }} と書けないので、1 つの文字列にする
+            products: titles().join("、"),
+            website__hpc__:
+              form.querySelector<HTMLInputElement>(
+                "input[name='website__hpc__']",
+              )?.value ?? "",
+          }),
+          signal: AbortSignal.timeout(20000),
+        });
+        if (res.ok) return "";
+        if (res.status === 429)
+          return "送信が続いたため、一時的に受け付けられません。1 分ほどおいて、もう一度お試しください。";
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "TimeoutError")
+          return "送信できたかどうかを確認できませんでした。数分待ってメールが届かない場合は、もう一度お試しください。";
+      }
+      return "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (current !== 2 || busy) return;
       busy = true;
+      submitError.textContent = "";
       submit.setAttribute("aria-disabled", "true");
       submit.setAttribute("aria-busy", "true");
       root.querySelector("[data-spinner]")?.removeAttribute("hidden");
       const label = root.querySelector("[data-submit-label]");
       if (label) label.textContent = "送信中…";
 
-      // HyperForm 接続時はここで new FormData(form) を送信し、成功したら下の完了表示へ進む。
-      await new Promise((r) => setTimeout(r, 900));
+      const error = await send();
+      if (error) {
+        // 入力内容は残したまま、その場でやり直せるようにする
+        busy = false;
+        resetSubmit();
+        const phone = document.createElement("span");
+        phone.className = "whitespace-nowrap";
+        phone.textContent = root.dataset.phone ?? "";
+        submitError.append(
+          `${error}お急ぎの場合は、お電話(`,
+          phone,
+          ")でご連絡ください。",
+        );
+        submitError.focus();
+        return;
+      }
 
       const done = doneTpl.content.cloneNode(true) as DocumentFragment;
       const name = fieldEls.name.input.value.trim();

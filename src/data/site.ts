@@ -4,6 +4,8 @@ export interface Site {
   businessLines: string[];
   address: { postalCode: string; text: string };
   phone: string;
+  /** 資料請求フォームの送信先(HyperForm のフォーム ID)。公開ページに載る値で、秘密ではない。 */
+  requestFormId: string;
   techSiteUrl: string;
   techSiteLabel: string;
   /** 右下の固定バナー(TechBanner)の短い表示名。 */
@@ -26,6 +28,7 @@ export const site: Site = {
     text: "東京都新宿区左門町 13-2-401 小田ビル4F",
   },
   phone: "03-5341-4799",
+  requestFormId: "GXWs88G2",
   techSiteUrl: "https://tech.nalsec.com/",
   techSiteLabel: "バッテリー・電気の技術マガジンサイトをリリース",
   techSiteShortLabel: "技術マガジン",
