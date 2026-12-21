@@ -18,7 +18,7 @@ catalog: catalogs/VITZROCELL/VITZROCELL-CRs.pdf
 highlights:
   - 二酸化マンガンリチウム、3.0V
   - 大電流の放電が可能
-order: 7
+order: 3
 ---
 
 ## 特長

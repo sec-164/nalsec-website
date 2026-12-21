@@ -110,22 +110,25 @@ const sectionClass =
               )}
 
               {/* 3 製品以上の一覧は、SP(md 未満)では 1 画面に収めるため説明を 16px(text-label)・製品名を 18px にし、余白も詰める */}
+              {/* 3 製品以上は 1 製品 1 行。画面数が多く高さに余裕がないので、他の構成より余白を詰めている。
+                  xl 以上は右のセクションナビの分だけ幅が狭いので、列幅を全行でそろえて(subgrid)製品名の列を
+                  いちばん長い名前の幅に合わせ、残りをすべて説明に回す。説明も xl 以上では空白の位置で折り返す(「-40℃〜85℃」などを
+                  途中で切らない。収まらない語だけ途中で折り返す)。 */}
               {s.products.length >= 3 && (
-                <div class="mt-4 flex flex-col gap-0 divide-y divide-line overflow-hidden rounded-panel border border-line md:mt-12">
+                <div class="mt-4 flex flex-col gap-0 divide-y divide-line overflow-hidden rounded-panel border border-line md:mt-8 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto]">
                   {s.products.map((p) => (
                     <a
                       href={p.href}
-                      class="panel group grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-2 px-2.5 py-2 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)_auto] md:items-center md:gap-x-10 md:px-8 md:py-6"
+                      class="panel group grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-2 px-2.5 py-2 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)_auto] md:items-center md:gap-x-10 md:px-8 md:py-5 xl:col-span-3 xl:grid-cols-subgrid xl:gap-x-8"
                     >
                       <h3 class="col-span-2 text-body leading-snug font-bold md:col-span-1 md:text-title">
                         {p.title}
                       </h3>
                       <p class="mt-1 text-label leading-snug md:mt-0 md:text-body md:leading-loose">
-                        {p.highlights.map((line, k) => (
-                          <>
-                            {k > 0 && <br />}
+                        {p.highlights.map((line) => (
+                          <span class="block xl:wrap-anywhere xl:break-keep">
                             {line}
-                          </>
+                          </span>
                         ))}
                       </p>
                       <span class="btn-pill self-end max-md:px-3 max-md:py-1 md:self-auto">

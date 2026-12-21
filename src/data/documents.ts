@@ -40,5 +40,8 @@ export async function getDocuments(): Promise<DocumentItem[]> {
     if (item.products.length === 0)
       throw new Error(`document "${item.name}": 対応する製品がない`);
   }
-  return items;
+  // 並びは製品の並び順(トップページと同じ)に合わせる
+  return items.sort(
+    (a, b) => a.products[0].data.order - b.products[0].data.order,
+  );
 }

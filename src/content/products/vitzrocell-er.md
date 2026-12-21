@@ -21,7 +21,7 @@ catalog: catalogs/VITZROCELL/VITZROCELL-ERs.pdf
 highlights:
   - 塩化チオニルリチウム、3.6V
   - 自己放電は年率 1% 以下
-order: 6
+order: 2
 ---
 
 ## 特長

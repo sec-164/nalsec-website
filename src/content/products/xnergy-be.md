@@ -16,7 +16,7 @@ highlights:
   - PH より大電流の高出力機
   - 最大 9kW で充電
   - エアギャップは最大 7cm
-order: 2
+order: 9
 ---
 
 ## 特長

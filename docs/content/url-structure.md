@@ -32,7 +32,7 @@
 | `/products/xnergy-be/`               | Xnergy ワイヤレス充電器 BE                   |
 | `/products/pbm-onboard-charger/`     | PBM 車載充電器                               |
 | `/products/enatel-ecocharge/`        | Enatel EcoCharge 充電器(2026-11-25 保留解除) |
-| `/products/bslbatt-lfp/`             | BSLBATT LFP バッテリー                       |
+| `/products/bslbatt-lfp/`             | BSL BATTERY LFP バッテリー                   |
 | `/products/vitzrocell-er/`           | VITZROCELL ER 電池                           |
 | `/products/vitzrocell-cr/`           | VITZROCELL CR 電池                           |
 | `/products/vitzrocell-lithium-ion/`  | VITZROCELL リチウムイオン電池                |

@@ -1,6 +1,6 @@
 ---
-title: BSLBATT LFP バッテリー
-manufacturer: BSLBATT
+title: BSL BATTERY LFP バッテリー
+manufacturer: BSL BATTERY
 category: battery
 categoryLabel: 電池
 models:
@@ -20,7 +20,7 @@ summary: |-
 catalog: catalogs/BSL/BSL4 総合カタログ.pdf
 highlights:
   - フォークリフト・GSE の駆動用
-  - 24V〜80V の 5 系統
+  - 24V〜80V に対応
 order: 5
 ---
 
@@ -30,7 +30,7 @@ order: 5
 - 24V・36V・48V・72V・80V の 5 系統。定格容量は 100Ah から 1380Ah まで。
 - ケースはスチール製で、IP 等級は IP65。
 - 用途はカウンターバランスフォークリフト、リーチフォークリフト、サイドフォークリフト、空港支援機材(GSE)。
-- BSLBATT は 2011 年設立のリチウムイオンバッテリーメーカー。製品はクリーンエネルギー向けから、フォークリフトなどの駆動用、通信用バックアップまで使われています。
+- BSL BATTERY は 2011 年設立のリチウムイオンバッテリーメーカー。製品はクリーンエネルギー向けから、フォークリフトなどの駆動用、通信用バックアップまで使われています。
 
 ## 仕様
 

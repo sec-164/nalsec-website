@@ -13,10 +13,11 @@ summary: |-
   フォークリフトや AGV・AMR から、UPS・ESS まで使われています。
 catalog: catalogs/Electrovaya 日本語/Electovay 総合-2.pdf
 highlights:
-  - セラミックセパレーターの電池
+  - セラミックセパレーターによる高い安全性
   - フォークリフト・AGV・ESS 用
   - UL 2580 適合セルを使用
-order: 9
+  - UPS や ESS などの大型バックアップ用
+order: 1
 ---
 
 ## 特長

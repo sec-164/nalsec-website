@@ -9,5 +9,5 @@ products:
   - vitzrocell-er
   - vitzrocell-cr
   - vitzrocell-lithium-ion
-order: 5
+order: 2
 ---
