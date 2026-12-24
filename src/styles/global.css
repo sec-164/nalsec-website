@@ -379,6 +379,11 @@
   .content tbody tr:last-child td {
     border-bottom: 0;
   }
+  /* 値の列(2 列目以降)は見出しも含めて中央揃え。1 列目(項目名・型番)は左揃えのまま */
+  .content th:not(:first-child),
+  .content td:not(:first-child) {
+    text-align: center;
+  }
   /* 1 列目(項目名・型番)と、型番や数値だけのセル(wrap-tables.ts が token を付ける)は折り返さない */
   .content td:first-child,
   .content td.token {
