@@ -33,6 +33,7 @@
 | `/products/pbm-onboard-charger/`     | PBM 車載充電器                               |
 | `/products/enatel-ecocharge/`        | Enatel EcoCharge 充電器(2026-11-25 保留解除) |
 | `/products/bslbatt-lfp/`             | BSL BATTERY LFP バッテリー                   |
+| `/products/ess-energy-warehouse/`    | ESS Energy Warehouse(2026-12-24 追加)        |
 | `/products/vitzrocell-er/`           | VITZROCELL ER 電池                           |
 | `/products/vitzrocell-cr/`           | VITZROCELL CR 電池                           |
 | `/products/vitzrocell-lithium-ion/`  | VITZROCELL リチウムイオン電池                |
@@ -53,13 +54,13 @@
 
 Astro の `redirects` 設定で行う(静的出力では meta refresh の HTML が生成され、GitHub Pages / Cloudflare Pages のどちらでも動く)。
 
-| 旧                               | 新                            | 備考                       |
-| -------------------------------- | ----------------------------- | -------------------------- |
-| `/services/vitzro-cell/`         | `/products/vitzrocell-er/`    | スラッグ変更               |
-| `/services/ecocharge/`           | `/products/enatel-ecocharge/` | 2026-11-25 保留解除        |
-| `/services/dc-power-system/`     | `/`                           | Enatel 掲載保留            |
-| `/services/energy-warehouse/`    | `/`                           | 継続未定。確定したら見直す |
-| `/services/medical-institution/` | (変更なし)                    |                            |
+| 旧                               | 新                                | 備考                      |
+| -------------------------------- | --------------------------------- | ------------------------- |
+| `/services/vitzro-cell/`         | `/products/vitzrocell-er/`        | スラッグ変更              |
+| `/services/ecocharge/`           | `/products/enatel-ecocharge/`     | 2026-11-25 保留解除       |
+| `/services/dc-power-system/`     | `/`                               | Enatel 掲載保留           |
+| `/services/energy-warehouse/`    | `/products/ess-energy-warehouse/` | 2026-12-24 にページを追加 |
+| `/services/medical-institution/` | (変更なし)                        |                           |
 
 ## その他
 

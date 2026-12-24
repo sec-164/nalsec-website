@@ -49,5 +49,6 @@ const bg = seriesBackground(series?.id ?? "");
       </div>
     </div>
   </section>
-  <RequestForm current={entry.id} />
+  {/* 資料(catalog)の無い製品には、資料請求フォームを出さない */}
+  {d.catalog && <RequestForm current={entry.id} />}
 </Base>

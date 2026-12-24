@@ -7,5 +7,5 @@ categoryLabel: 充電器
 lead: 車両に搭載して使う、鉛蓄電池・リチウムイオン電池両対応の充電器。
 products:
   - pbm-onboard-charger
-order: 5
+order: 6
 ---

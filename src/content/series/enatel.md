@@ -7,5 +7,5 @@ categoryLabel: 充電器
 lead: 充電モジュールを組み合わせる、フォークリフト・AGV 用の充電器。
 products:
   - enatel-ecocharge
-order: 4
+order: 5
 ---

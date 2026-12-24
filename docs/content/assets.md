@@ -19,11 +19,12 @@ Magnific(Freepik のストック)から 2026-12-16 に取得。いずれも登�
 
 ## 現行サイトから引き継いだもの
 
-| ファイル                                   | 元 URL / 出典                                                  | 使用箇所                                                                 |
-| ------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `src/assets/legacy/forklift-warehouse.jpg` | `…/572a53091fd3404dba6a0eb6a0dbcec8/AdobeStock_204797867.jpeg` | Enatel の画面と製品ページ(現行の EcoCharge ページと同じ写真)             |
-| `src/assets/legacy/medical.jpg`            | `…/44ee208fcd9b40c3bb042afdc577dda7/AdobeStock_178585512.jpeg` | 医療機関向けコンサルティングの画面とサービスページ(明るいので暗幕を追加) |
-| `src/assets/legacy/technalsec.svg`         | 旧リポジトリ `89a58ce:public/TechNalsec.svg`                   | 技術マガジンのバナー(白い面の上に表示)                                   |
-| `src/components/Logo.astro`                | 旧リポジトリ `89a58ce:src/components/nalsecLogo.tsx` の SVG    | ヘッダー、ヒーロー、会社情報、フッター                                   |
+| ファイル                                   | 元 URL / 出典                                                                            | 使用箇所                                                                                                    |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `src/assets/legacy/ess-container.jpg`      | `…/bb626af41b2b41bbb67db84b2774967d/ESS_Container_location_FINAL_Tall_Revise_Medium.jpg` | ESS の画面と製品ページ(現行の Energy Warehouse ページと同じ写真。ESS 社の製品そのもの。2026-12-24 に戻した) |
+| `src/assets/legacy/forklift-warehouse.jpg` | `…/572a53091fd3404dba6a0eb6a0dbcec8/AdobeStock_204797867.jpeg`                           | Enatel の画面と製品ページ(現行の EcoCharge ページと同じ写真)                                                |
+| `src/assets/legacy/medical.jpg`            | `…/44ee208fcd9b40c3bb042afdc577dda7/AdobeStock_178585512.jpeg`                           | 医療機関向けコンサルティングの画面とサービスページ(明るいので暗幕を追加)                                    |
+| `src/assets/legacy/technalsec.svg`         | 旧リポジトリ `89a58ce:public/TechNalsec.svg`                                             | 技術マガジンのバナー(白い面の上に表示)                                                                      |
+| `src/components/Logo.astro`                | 旧リポジトリ `89a58ce:src/components/nalsecLogo.tsx` の SVG                              | ヘッダー、ヒーロー、会社情報、フッター                                                                      |
 
 `…` は `https://images.microcms-assets.io/assets/ad942acfb9d9473589250a884d421446` の省略。

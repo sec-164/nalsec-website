@@ -7,6 +7,7 @@ import towTractor from "../assets/backgrounds/tow-tractor.jpg";
 import airportBeltLoaders from "../assets/backgrounds/airport-belt-loaders.jpg";
 import batteryCells from "../assets/backgrounds/battery-cells.jpg";
 import dataCenter from "../assets/backgrounds/data-center.jpg";
+import essContainer from "../assets/legacy/ess-container.jpg";
 import forkliftWarehouse from "../assets/legacy/forklift-warehouse.jpg";
 import medical from "../assets/legacy/medical.jpg";
 
@@ -27,6 +28,8 @@ const seriesBackgrounds: Record<string, Background> = {
   "bslbatt-lfp": { src: airportBeltLoaders, bright: true },
   vitzrocell: { src: batteryCells, bright: true },
   electrovaya: { src: dataCenter },
+  // 現行サイトの ESS のページで使っている写真(ESS 社の Energy Warehouse そのもの)
+  ess: { src: essContainer, bright: true },
 };
 
 export const seriesBackground = (id: string): Background =>

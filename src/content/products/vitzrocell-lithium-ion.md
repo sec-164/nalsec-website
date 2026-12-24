@@ -18,7 +18,7 @@ summary: |-
 catalog: catalogs/VITZROCELL LFP/リチウムイオン電池 総合.pdf
 highlights:
   - 大電流放電が可能なリチウムイオン電池
-  - ヒーター不要で -40℃〜85℃ の広い使用温度範囲
+  - ヒーター不要で -40℃〜85℃ 広い使用温度範囲
 order: 4
 ---
 

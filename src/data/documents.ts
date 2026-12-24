@@ -21,7 +21,8 @@ export interface DocumentItem {
   products: CollectionEntry<"products">[];
 }
 
-/** 資料と、それを出典にしている製品の対応。どちらかに漏れがあればビルドを止める。 */
+/** 資料と、それを出典にしている製品の対応。どちらかに漏れがあればビルドを止める。
+ *  catalog の無い製品(資料をまだ受け取っていないもの)は、資料請求の対象にしない。 */
 export async function getDocuments(): Promise<DocumentItem[]> {
   const products = (await getCollection("products")).sort(
     (a, b) => a.data.order - b.data.order,
@@ -33,7 +34,7 @@ export async function getDocuments(): Promise<DocumentItem[]> {
   }));
   const listed = new Set(Object.values(documentFiles));
   for (const p of products) {
-    if (!p.data.catalog || !listed.has(p.data.catalog))
+    if (p.data.catalog && !listed.has(p.data.catalog))
       throw new Error(`product "${p.id}": 配布する資料が documents.ts にない`);
   }
   for (const item of items) {

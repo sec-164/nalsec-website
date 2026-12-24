@@ -15,9 +15,10 @@ interface Props {
 }
 
 const { current } = Astro.props;
-const products = (await getCollection("products")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+// 資料(catalog)のある製品だけを選択肢にする
+const products = (await getCollection("products"))
+  .filter((p) => p.data.catalog)
+  .sort((a, b) => a.data.order - b.data.order);
 const currentEntry = products.find((p) => p.id === current);
 const others = products.filter((p) => p.id !== current);
 // カテゴリ見出しは、製品の並び順で最初に出てきた順に並べる
@@ -95,7 +96,7 @@ const subFields: Field[] = [
     id: "request-company",
     name: "company",
     label: "会社名",
-    required: false,
+    required: true,
     type: "text",
     autocomplete: "organization",
     maxlength: 100,
@@ -104,7 +105,7 @@ const subFields: Field[] = [
     id: "request-tel",
     name: "tel",
     label: "電話番号",
-    required: false,
+    required: true,
     type: "tel",
     autocomplete: "tel",
     maxlength: 40,
@@ -376,18 +377,7 @@ const fixLink =
               </p>
 
               {fieldGroups.map((g, gi) => (
-                <div
-                  class:list={[
-                    gi === 0
-                      ? "mt-7"
-                      : "mt-8 border-t border-dashed border-rule pt-6",
-                  ]}
-                >
-                  {gi === 1 && (
-                    <p class="mb-5 text-label text-ink-faint">
-                      以下は任意です。お問い合わせへの対応に使わせていただく場合があります。
-                    </p>
-                  )}
+                <div class:list={[gi === 0 ? "mt-7" : "mt-6"]}>
                   <div class:list={["grid gap-6", g.cols]}>
                     {g.fields.map((f) => (
                       <div data-field class="group/field">
@@ -1012,12 +1002,14 @@ const fixLink =
             ? ""
             : "メールアドレスの形式をご確認ください(例: name@example.co.jp)。";
         case "tel": {
-          if (!v) return "";
+          if (!v) return "電話番号を入力してください。";
           const digits = v.replace(/\D/g, "").length;
           return /^[0-9+\-() ]+$/.test(v) && digits >= 10 && digits <= 15
             ? ""
             : "電話番号は数字とハイフンで入力してください。";
         }
+        case "company":
+          return v ? "" : "会社名を入力してください。";
         default:
           return "";
       }

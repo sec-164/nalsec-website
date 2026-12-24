@@ -9,7 +9,7 @@ export default defineConfig({
     "/services/vitzro-cell/": "/products/vitzrocell-er/",
     "/services/ecocharge/": "/products/enatel-ecocharge/",
     "/services/dc-power-system/": "/",
-    "/services/energy-warehouse/": "/",
+    "/services/energy-warehouse/": "/products/ess-energy-warehouse/",
   },
   vite: {
     plugins: [tailwindcss()],
