@@ -7,6 +7,8 @@ export const documentFiles: Record<string, string> = {
   "xnergy-wireless": "catalogs/Xnergy/XNERGY BE SERIES_総合.pdf",
   "pbm-onboard-charger": "catalogs/PBM/PBM車載充電器カタログ.pdf",
   "enatel-ecocharge": "catalogs/Enatel/2024 828 EcoCharge Ws.pdf",
+  "ess-energy-warehouse":
+    "catalogs/ESS/2018 101 7a　日本語 電機　ESSDatasheet_EnergyWarehouse_V3.pdf",
   "bslbatt-lfp": "catalogs/BSL/BSL4 総合カタログ.pdf",
   "vitzrocell-er": "catalogs/VITZROCELL/VITZROCELL-ERs.pdf",
   "vitzrocell-cr": "catalogs/VITZROCELL/VITZROCELL-CRs.pdf",
