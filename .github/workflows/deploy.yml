@@ -1,0 +1,73 @@
+# 本番 (https://nalsec.com/, GitHub Pages) への配信。
+#
+# - main への push : 型チェック・ビルドして配信する
+# - 手動実行 (workflow_dispatch) : 同じ。static_ref にブランチ名を入れると、ビルドせずに
+#   そのブランチのファイルをそのまま配信する(旧サイトの控え archive/legacy-site に戻すとき用。
+#   手順は docs/content/launch.md)
+#
+# 配信先 (github-pages 環境) は main からの実行しか受け付けない。
+# プレビュー (Cloudflare Pages) は site.yml。
+name: Deploy (GitHub Pages)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      static_ref:
+        description: "ビルドせずにそのまま配信するブランチ(空なら通常のビルド)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 配信は 1 つずつ。実行中の配信は止めず、次を待たせる
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.static_ref || github.ref }}
+
+      # version を省略し package.json の packageManager から読む。
+      # Node は devEngines.runtime に従って pnpm が取得するので setup-node は使わない。
+      - name: Setup pnpm
+        if: ${{ !inputs.static_ref }}
+        uses: pnpm/action-setup@v6
+
+      - name: Install dependencies
+        if: ${{ !inputs.static_ref }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        if: ${{ !inputs.static_ref }}
+        run: pnpm check
+
+      - name: Build
+        if: ${{ !inputs.static_ref }}
+        run: pnpm build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ inputs.static_ref && '.' || 'dist' }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

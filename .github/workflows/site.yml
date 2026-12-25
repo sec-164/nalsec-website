@@ -1,5 +1,5 @@
-# リニューアル用サイトの検証とプレビュー配信。
-# 本番 (GitHub Pages, nextjs.yml) には一切触れない。
+# サイトの検証とプレビュー配信。
+# 本番 (GitHub Pages) への配信は deploy.yml。このワークフローは本番には触れない。
 #
 # - main 以外のブランチへの push : 型チェック・整形チェック・ビルド
 # - renewal への push / 手動実行(workflow_dispatch) : 上記に加えて Cloudflare Pages へ配信
@@ -68,6 +68,12 @@ jobs:
                    --production-branch "${PAGES_PRODUCTION_BRANCH}" ;;
             *)   echo "Unexpected response ${status} from Cloudflare API." >&2; exit 1 ;;
           esac
+
+      # プレビューは検索に出さない。_headers は Cloudflare Pages 専用の設定で、本番 (GitHub Pages) には置かない
+      - name: Mark preview as noindex
+        if: github.ref_name == env.PAGES_PRODUCTION_BRANCH || github.event_name == 'workflow_dispatch'
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > "${OUTPUT_DIR}/_headers"
 
       - name: Deploy to Cloudflare Pages
         if: github.ref_name == env.PAGES_PRODUCTION_BRANCH || github.event_name == 'workflow_dispatch'

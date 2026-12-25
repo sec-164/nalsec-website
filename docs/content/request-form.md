@@ -40,6 +40,8 @@
 
 ## 公開時にすること
 
+2026-12-25 に本番公開した。残りの作業は `launch.md` の「公開後の作業」にまとめた。
+
 - [ ] 自動返信の文面の URL を `https://nalsec.com/documents/k7m4x2q9/` に変える
 - [ ] 許可ドメインから `https://nalsec-renewal.pages.dev` を外す
 - [ ] 通知先をクライアントのアドレスに切り替える
